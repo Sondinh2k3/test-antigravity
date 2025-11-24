@@ -1,83 +1,193 @@
-html, body, h1, h2, h3, h4, h5, h6, p, ul, li {
+@keyframes fadeInDown {
+    from {
+        opacity: 0;
+        transform: translateY(-20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+:root {
+    /* Color Palette - Premium Dark Theme */
+    --bg-primary: #0f172a;
+    --bg-secondary: #1e293b;
+    --text-primary: #f8fafc;
+    --text-secondary: #94a3b8;
+    --accent-primary: #38bdf8;
+    --accent-secondary: #818cf8;
+    --accent-glow: rgba(56, 189, 248, 0.5);
+
+    /* Typography */
+    --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+
+    /* Spacing */
+    --spacing-sm: 0.5rem;
+    --spacing-md: 1rem;
+    --spacing-lg: 2rem;
+    --spacing-xl: 4rem;
+
+    /* Transitions */
+    --transition-fast: 0.2s ease;
+    --transition-medium: 0.3s ease;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+* {
+    box-sizing: border-box;
     margin: 0;
     padding: 0;
-    box-sizing: border-box;
 }
 
 body {
-    font-family: 'Arial', sans-serif;
+    font-family: var(--font-sans);
+    background-color: var(--bg-primary);
+    color: var(--text-primary);
     line-height: 1.6;
-    background-color: #f4f4f4;
-    color: #333;
+    overflow-x: hidden;
+    padding-top: 80px; /* Add padding to offset fixed header */
 }
 
 a {
     text-decoration: none;
-    color: #007bff;
+    color: inherit;
+    transition: color var(--transition-fast);
 }
 
-a:hover {
-    text-decoration: underline;
+ul {
+    list-style: none;
 }
 
+/* Utility Classes */
 .container {
-    width: 80%;
-    margin: auto;
-    overflow: hidden;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 var(--spacing-lg);
 }
 
-.header {
-    background: #333;
-    color: #fff;
-    padding: 10px 0;
+.section {
+    padding: var(--spacing-xl) 0;
+    scroll-margin-top: 80px; /* Offset for fixed header */
 }
 
-.footer {
-    background: #333;
-    color: #fff;
+.section-title {
+    font-size: 2.5rem;
+    font-weight: 700;
     text-align: center;
-    padding: 10px 0;
-    position: relative;
-    bottom: 0;
+    margin-bottom: var(--spacing-xl);
+    background: linear-gradient(to right, var(--accent-primary), var(--accent-secondary));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.btn {
+    display: inline-block;
+    padding: 0.75rem 1.5rem;
+    border-radius: 8px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all var(--transition-fast);
+    border: none;
+}
+
+.btn-primary {
+    background: linear-gradient(135deg, var(--accent-primary), var(--accent-secondary));
+    color: white;
+    box-shadow: 0 4px 14px 0 var(--accent-glow);
+}
+
+.btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px 0 var(--accent-glow);
+}
+
+.btn-outline {
+    background: transparent;
+    border: 2px solid var(--accent-primary);
+    color: var(--accent-primary);
+}
+
+.btn-outline:hover {
+    background: rgba(56, 189, 248, 0.1);
+}
+
+/* Header Styles */
+.main-header {
+    position: fixed;
+    top: 0;
+    left: 0;
     width: 100%;
+    z-index: 1000;
+    background: rgba(15, 23, 42, 0.8);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border-bottom: 1px solid rgba(30, 41, 59, 0.5);
+    padding: var(--spacing-md) 0;
+    transition: background-color var(--transition-medium), box-shadow var(--transition-medium);
+    animation: fadeInDown 0.5s ease-out forwards;
 }
 
-.hero {
-    background: #007bff;
-    color: #fff;
-    padding: 50px 0;
-    text-align: center;
+.main-header.scrolled {
+    background: var(--bg-secondary);
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
 }
 
-.about, .projects, .contact {
-    padding: 20px 0;
-    text-align: center;
-}
-
-.project {
-    margin: 20px 0;
-}
-
-.contact-form {
+.main-header .container {
     display: flex;
-    flex-direction: column;
+    justify-content: space-between;
     align-items: center;
 }
 
-.contact-form input, .contact-form textarea {
-    margin: 10px 0;
-    padding: 10px;
-    width: 300px;
+.main-header .logo {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--text-primary);
+    transition: color var(--transition-medium);
 }
 
-.contact-form button {
-    padding: 10px 20px;
-    background: #007bff;
-    color: #fff;
-    border: none;
-    cursor: pointer;
+.main-header .logo:hover {
+    color: var(--accent-primary);
 }
 
-.contact-form button:hover {
-    background: #0056b3;
+.main-header nav {
+    width: 100%;
+}
+
+.main-header ul {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    gap: var(--spacing-lg);
+}
+
+.main-header ul a {
+    font-weight: 600;
+    color: var(--text-secondary);
+    padding: var(--spacing-sm) 0;
+    position: relative;
+}
+
+.main-header ul a:hover,
+.main-header ul a.active {
+    color: var(--text-primary);
+}
+
+.main-header ul a::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 0;
+    height: 2px;
+    background: linear-gradient(to right, var(--accent-primary), var(--accent-secondary));
+    transition: width var(--transition-medium);
+}
+
+.main-header ul a:hover::after,
+.main-header ul a.active::after {
+    width: 100%;
 }

@@ -1,23 +1,19 @@
-# Portfolio Website
+## Professional Portfolio Website
 
-This is a personal portfolio website built with React and TypeScript. It showcases my skills, projects, and provides a way for potential clients or employers to contact me.
+A modern, responsive personal portfolio website built with React, TypeScript, and Vanilla CSS.
+
+## Features
+
+- **Responsive Design**: Looks great on all devices (mobile, tablet, desktop).
+- **Modern UI**: Clean, dark-themed interface with smooth animations.
+- **Sections**:
+  - **Hero**: Eye-catching introduction.
+  - **About**: Personal bio and skills showcase.
+  - **Projects**: Grid layout to display your work.
+  - **Contact**: Functional contact form layout.
 
 ## Prerequisites
 
-Before you begin, ensure you have Node.js and npm installed on your system.
-
-### Windows & macOS
-
-The easiest way to install Node.js and npm is to download the official installer from the [Node.js website](https://nodejs.org/).
-
-### Linux (Ubuntu)
-
-For Linux, it is recommended to use `nvm` (Node Version Manager) to install and manage Node.js versions.
-
-1.  **Install nvm:**
-    ```bash
-    curl -o- https://raw.githubusercontent.com/nvm-sh/nvm/v0.39.7/install.sh | bash
-    ```
 
 2.  **Load nvm (you may need to restart your terminal or run `source ~/.bashrc`):**
     ```bash
